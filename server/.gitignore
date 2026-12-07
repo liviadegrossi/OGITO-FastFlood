@@ -1,0 +1,31 @@
+# Environment variables and local secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.pem
+*.key
+*.p12
+*.pfx
+
+# Dependencies
+/node_modules
+.venv
+
+# Python caches
+__pycache__/
+*.py[cod]
+
+# Editor and OS files
+.vscode/
+.DS_Store
+
+# Build, coverage, and logs
+/dist
+/build
+/coverage
+*.log
+logs/
+
+# Generated GeoTIFF files
+/geotiff
