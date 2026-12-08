@@ -1,0 +1,39 @@
+.toolbarContainer{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  height: 56px;
+  width: 100%;
+}
+
+.toolbarTitle{
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--mat-sys-display-large);
+  font-weight: var(--medium-weight);
+  padding: 8px 0px 8px 24px;
+}
+
+.toolbarFunctionalities{
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;  
+  font: var(--mat-sys-body-large);
+  font-weight: var(--medium-weight);
+  padding: 12px 24px 12px 0px;
+}
+
+.buttonFunctionalities:hover{
+  background-color: var(--color-secondary); 
+  color: var(--color-on-secondary);
+}
+
+.applicationContent{
+  height: 85%;
+  width: 100%;
+  z-index:100;
+  overflow: hidden;
+}
+
+

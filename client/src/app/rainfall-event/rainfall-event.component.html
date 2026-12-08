@@ -1,0 +1,41 @@
+<div class="rainfallDialogContainer">
+    <h2 mat-dialog-title>Rainfall event</h2>
+    <mat-dialog-content class="dialogContentContainer">
+        <form>
+            <!-- Users can define the rainfall event for each flood scenario -->
+            @if(compareScenarios){
+                <p>Select the scenario and define the new rainfall event:</p>
+                <form class="formField">
+                    <label><b>Active scenario:</b></label>
+                    <mat-form-field>
+                    <mat-select id="scenario">
+                        <mat-option value="baseScenario">Base scenario</mat-option>
+                        <mat-option value="secondScenario">Second scenario</mat-option>
+                    </mat-select>
+                    </mat-form-field>
+                </form>
+            } @else {
+                <p>Define the new rainfall event:</p>
+            }
+
+            <div class="formField">
+                <label><b>Rainfall intensity (mm/h):</b></label>
+                <mat-form-field >
+                    <input matInput id="rainfallIntensity" type="number" value="{{rainfallIntensity}}" min="0"/>
+                </mat-form-field>
+            </div>
+            
+            <div class="formField">
+                <label><b>Rainfall duration (hours):</b></label>
+                <mat-form-field >
+                    <input matInput id="rainfallDuration" type="number"  value="{{rainfallDuration}}" min="1">
+                </mat-form-field>
+            </div>
+        </form>
+    
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialogActions">
+        <button mat-button cdkFocusInitial (click)="defineRainfallEvent()">Define</button>
+        <button mat-button (click)="closeDialog()">Cancel</button>
+    </mat-dialog-actions>
+</div>

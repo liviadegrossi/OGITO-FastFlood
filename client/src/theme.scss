@@ -1,0 +1,41 @@
+@use '@angular/material' as mat;
+
+:root{
+    --element-border-width: 1px;
+    --element-border-radius: 6px;
+    --color-primary: #e0efff;
+    --color-on-primary: #022B54;
+    --color-secondary: #275787;
+    --color-on-secondary: #FFFFFF;
+    // --font-family: Roboto, Helvetica, Arial, sans-serif;
+}
+
+html {
+    
+    @include mat.theme((
+        color: ( // determines the component color styles, can be set as a single color pallet or as a color map
+            primary: mat.$azure-palette, // The azure palette is used for primary, secondary and tertiary colors
+            theme-type: light, // color variables are defined using the CSS color function light-dark, being able to switch between light and dark modes
+        ), 
+        typography: (
+            plain-family: Roboto,
+            brand-family: Helvetica,
+            bold-weight: 800,
+            medium-weight: 500,
+            regular-weight: 300,
+        ),
+        // Determines the spacing within components
+        density: 0
+    ));
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html, body {
+    height: 100%;
+    width: 100%;
+}

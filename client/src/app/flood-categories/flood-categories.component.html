@@ -1,0 +1,51 @@
+<div class="">
+    <h2 mat-dialog-title>Flood Height</h2>
+    <mat-dialog-content>
+        <form>
+            <div class="formField">
+                <label>Category 1:</label>
+                <mat-form-field >
+                    <input matInput placeholder="Category 1:" id="category1" type='number' value="0">
+                    <span matTextSuffix>m</span>
+                </mat-form-field>
+            </div>
+            
+            <div class="formField">
+                <label>Category 2: </label>
+                <mat-form-field >
+                    <input matInput placeholder="Category 2:" id="category2" type='number' value="0.05">
+                    <span matTextSuffix>m</span>
+                </mat-form-field>
+            </div>
+
+            <div class="formField">
+                <label>Category 3: </label>
+                <mat-form-field >
+                    <input matInput placeholder="Category 3:" id="category3" type='number' value="0.5">
+                    <span matTextSuffix>m</span>
+                </mat-form-field>
+            </div>
+
+            <div class="formField">
+                <label>Category 4: </label>
+                <mat-form-field >
+                    <input matInput placeholder="Category 4:" id="category4" type='number' value="1.0">
+                    <span matTextSuffix>m</span>
+                </mat-form-field>
+            </div>
+
+            <div class="formField">
+                <label>Category 5: </label>
+                <mat-form-field >
+                    <input matInput placeholder="Category 5:" id="category5" type='number' value="10.0">
+                    <span matTextSuffix>m</span>
+                </mat-form-field>
+            </div>
+        </form>
+    
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialogActions">
+        <button mat-button mat-dialog-close cdkFocusInitial (click)="onSave()">Save</button>
+        <button mat-button (click)="closeDialog()">Cancel</button>
+    </mat-dialog-actions>
+</div>

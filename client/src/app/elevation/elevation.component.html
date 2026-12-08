@@ -1,0 +1,37 @@
+<div class="rainfallDialogContainer">
+    <h2 mat-dialog-title>Elevation Data</h2>
+    <mat-dialog-content>
+        <p>Select the source and resolution of the elevation data: </p>
+        <form>
+            <div class="formField">
+                <label>Elevation dataset:</label>
+                <mat-form-field >
+                    <mat-select id="dataset" [(value)]="selectedDataset" (selectionChange)="updateDataset()">
+                        <mat-option *ngFor="let dataset of datasets" [value]="dataset">{{dataset}}</mat-option>
+                    </mat-select>
+                </mat-form-field>
+            </div>
+            
+            <div class="formField">
+                <label>Elevation resolution: </label>
+                <mat-form-field >
+                    <mat-select id="resolution">
+                        <mat-option *ngFor="let resolution of availableResolutions" [value]="resolution">{{resolution}}</mat-option>                        
+                    </mat-select>
+                </mat-form-field>
+            </div>
+        </form>
+    
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialogActions">    
+        <button mat-button cdkFocusInitial (click)="setElevationDataset()">
+            @if (userFlowStart === 'StudyArea') {
+                Define
+            }
+            @if (userFlowStart === 'Simulation'){
+                Simulate
+            }
+        </button>
+        <button mat-button (click)="closeDialog()">Cancel</button>
+    </mat-dialog-actions>
+</div>

@@ -1,0 +1,101 @@
+.layerPanel{
+  position: absolute;
+  top: 10%;
+  right: 1%; 
+  z-index: 250;
+}
+
+.layerPanelTitle {
+  color: #022B54;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+  font-size: var(--mat-sys-display-medium);
+  font-weight: var(--medium-weight);
+}
+
+.mat-divider{
+  border-color: var(--mat-sys-surface);
+  margin-top: 6px;
+}
+
+.layerPanelScenarios{
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.layers {
+  display: flex;
+  flex-direction: column;
+}
+
+.layerSection{
+  display: flex;
+  flex-direction: column;
+}
+
+.layerContainer {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-between;
+}
+
+mat-checkbox{
+  padding-right: 10px;
+}
+
+.layerIcon:hover{
+  background-color: var(--mat-sys-primary-fixed-dim); 
+}
+
+button:hover{
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+  border-color: var(--color-secondary);
+}
+
+.formContainer {
+  margin-left: 12px;
+  border-radius: 8px;
+  background-color: #e6e6e6d0;
+}
+
+.formField{
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 10px;  
+  padding-left: 8px;
+}
+
+.layerInformation{
+  display: flex;
+  flex-direction: column;
+  background-color: #ffffff;
+  border-radius: 6px;
+  gap: 6px;
+  font-family: Roboto, Helvetica, Arial, sans-serif;
+}
+
+// .formField{
+//   display: flex;
+//   flex-direction: row;
+//   padding-left: 12px;
+//   align-items: baseline;
+// }
+
+.fieldForm{
+  display: flex;
+  flex-direction: column;
+  padding-left: 8px;
+  margin-right: 8px;
+}
+
+.layerLegend {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  padding-left: 24px;
+  margin-top: 6px;
+  margin-bottom: 6px;
+}
+

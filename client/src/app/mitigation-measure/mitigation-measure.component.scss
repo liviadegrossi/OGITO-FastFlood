@@ -1,0 +1,80 @@
+.addMeasureDialogContainer {
+  background-color: var(--mat-sys-surface);
+}
+
+h2{
+  color: var(--mat-sys-primary-fixed-dim);
+  font-size: var(--mat-sys-title--large);
+  font-weight: var(--medium-weight);
+}
+
+.dialogContentContainer{
+ 
+  font-size: var(--mat-sys-body-medium);
+  font-size: var(--mat-sys-body-medium);
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  gap: 16px;
+  margin-top: 15px;
+}
+
+.dialogContentContainerScenarios{
+  display: flex;
+  flex-direction: column;
+  // gap: 8px;
+}
+
+p{
+  font-size: var(--mat-sys-body-medium);
+  padding: 0px;
+}
+
+.formField{
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 12px;
+}
+
+.mitigationMeasuresContainer {    
+  column-count: 2;
+  column-fill: balance;
+  column-width: 50%;
+  column-gap: 16px;
+  column-span: none;
+}
+
+.mitigationMeasure {
+  background-color: var(--color-primary);
+  color: var(--color-on-primary);
+  border: solid;
+  border-width: var(--element-border-width);
+  border-radius: var(--element-border-radius);
+  text-align: center;
+  padding: 12px 24px;
+  width: 100%;
+  margin: 8px 0px;
+}
+
+.mitigationMeasure:hover{
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.mitigationMeasure:focus {
+  background-color: var(--color-secondary);
+  color: var(--color-on-secondary);
+}
+
+.dialogActions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
+
+.actionButton {
+  padding: 0.8vw;
+  border-radius: 4px;
+  color: var(--color-on-primary);
+}

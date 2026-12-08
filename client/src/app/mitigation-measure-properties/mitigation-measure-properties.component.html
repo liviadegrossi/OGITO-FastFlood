@@ -1,0 +1,106 @@
+<h2 mat-dialog-title class="dialogTitle">Mitigation Measure Properties</h2>
+<mat-dialog-content>
+  <!-- Form to collect the properties of a dam -->
+  <div *ngIf="mitigationMeasure.typeMeasure === typesMitigationMeasure.DAM" class="formField">
+
+      <label>Description:</label>
+      <mat-form-field>
+        <textarea matInput value="An artificial raised “wall” at a specific location in a river or stream to redirect the water flow"></textarea>
+      </mat-form-field>
+
+      <label>Length:</label>
+      <mat-form-field disabled>
+        <input matInput value={{mitigationMeasure.length}} readonly="true"/>
+        <span matTextSuffix>m</span>
+      </mat-form-field>
+
+      <label>Height*:</label>
+      <mat-form-field>
+        <input matInput id="height" type='number' [formControl]="heightControl"/>
+        <span matTextSuffix>m</span>   
+        @if(heightControl.errors?.['min'] || heightControl.errors?.['required']){
+          <mat-hint MatHint.align="start">The height value must be higher than 0.</mat-hint>
+        }
+      </mat-form-field>       
+  </div>
+  
+  <!-- Form to collect the properties of a dike -->
+  <div *ngIf="mitigationMeasure.typeMeasure === typesMitigationMeasure.DIKE" class="formField">
+      <label>Description:</label>
+      <mat-form-field>
+        <textarea matInput id="description" value="A dike is an elongated, artificially constructed embankment"></textarea>
+      </mat-form-field>
+
+      <label>Length:</label>
+      <mat-form-field>
+        <input matInput value={{mitigationMeasure.length}} readonly="true"/>
+        <span matTextSuffix>m</span>
+      </mat-form-field>
+
+      <label>Height*:</label>
+      <mat-form-field>
+        <input matInput id="height" type='number' [formControl]="heightControl"/> 
+        <span matTextSuffix>m</span>  
+          @if(heightControl.errors?.['min'] || heightControl.errors?.['required']){
+            <mat-hint MatHint.align="start">The height value must be higher than 0.</mat-hint>
+          }
+      </mat-form-field>
+  </div>
+  
+  <!-- Form to collect the properties of a channel -->
+  <div *ngIf="mitigationMeasure.typeMeasure === typesMitigationMeasure.CHANNEL" class="formField">
+
+      <label>Description:</label>
+      <mat-form-field >
+        <textarea matInput value="A man-made water body to store and transport water from one location to another"></textarea>
+      </mat-form-field>
+  
+      <label>Length:</label>
+      <mat-form-field disabled>
+        <input matInput value={{mitigationMeasure.length}} readonly="true"/>
+        <span matTextSuffix>m</span>
+      </mat-form-field>
+  
+      <label>Depth*:</label>
+      <mat-form-field>
+        <input matInput id="depth" type='number' [formControl]="depthControl"/>
+        <span matTextSuffix>m</span> 
+        @if(depthControl.errors?.['max'] || depthControl.errors?.['required']){
+          <mat-hint MatHint.align="start">The depth value must be lower than 0.</mat-hint>
+        }
+      </mat-form-field>
+          
+  </div>
+  
+  <!-- Form to collect the properties of a reservoir -->
+  <div *ngIf="mitigationMeasure.typeMeasure === typesMitigationMeasure.RESERVOIR" class="formField">
+      <label>Description:</label>
+      <mat-form-field>
+        <textarea matInput value="An artificial lake designed to store rainwater"></textarea>
+      </mat-form-field>
+
+      <label>Area:</label>
+      <mat-form-field disabled>
+        <input matInput value={{mitigationMeasure.area}} readonly="true"/>
+        <span matTextSuffix>m</span>
+      </mat-form-field>
+
+      <label>Depth*:</label>
+      <mat-form-field >
+        <input matInput id="depth" type='number' [formControl]="depthControl"> 
+        <span matTextSuffix>m</span>  
+        @if(depthControl.errors?.['max'] || depthControl.errors?.['required']){
+          <mat-hint MatHint.align="start">The depth value must be lower than 0.</mat-hint>
+        }
+      </mat-form-field>  
+    </div> 
+  
+
+</mat-dialog-content>
+<mat-dialog-actions class="dialogActions">
+  <button mat-button (click)="onSave()">Save</button> <!-- [disabled]="(!heightControl.valid) || (!depthControl.valid)" -->
+  <button mat-button (click)="closeDialog()">Cancel</button>
+</mat-dialog-actions>
+
+
+  

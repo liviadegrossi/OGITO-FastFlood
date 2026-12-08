@@ -1,0 +1,83 @@
+<div class="simulationDialogContainer">
+  <h2 mat-dialog-title>Simulate flood extent</h2>
+  <mat-dialog-content class="dialogContentContainer">
+    <!-- Compare scenarios -->
+    @if(compareScenarios){
+      <form class="fieldForm">
+        <p>Select the scenario and the layers to be included in the simulation:</p>
+        <label>Active scenario:</label>
+        <mat-form-field>
+          <mat-select id="activeScenario" [(value)]="activeScenario">
+            <mat-option value="baseScenario">Base scenario</mat-option>
+            <mat-option value="secondScenario">Second scenario</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+
+    } @else { <!-- Base scenario -->
+      <p>Select the layers to be included in the simulation:</p>
+    }
+    <section class="layersContainer">
+      <label>Layers:</label>
+
+      <div class="individualLayerContainer">
+        <div class="layer">
+          <mat-checkbox [checked]="true" [disabled]="true">Study area (mandatory)</mat-checkbox>
+          <button mat-icon-button (click)="showLayerInformation('Study area')">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        @if(elevationInformation){
+          <section class="formContainer">
+            <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution: </b></label>
+                <p>{{elevationResolution}}</p>
+              </div>
+          </section>
+        }
+      </div>
+      
+      <div class="individualLayerContainer">
+        <div class="layer">
+          <mat-checkbox (change)="onLayerSelected('Precipitation')">Rainfall event</mat-checkbox>
+          <button mat-icon-button (click)="showLayerInformation('Precipitation')">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        @if(precipitationInformation){
+          <section class="formContainer">
+            <div class="formField">
+              <label><b>Rainfall duration (hours):</b></label>
+              <p>{{rainfallDuration}}</p>
+            </div>
+            <div class="formField">
+              <label><b>Rainfall intensity (mm/h):</b></label>
+              <p>{{rainfallIntensity}}</p>
+            </div>
+          </section>
+        }
+      </div>
+
+      <div class="individualLayerContainer">
+        <div class="layer">
+          <mat-checkbox (change)="onLayerSelected('Mitigation measure')">Mitigation measure</mat-checkbox>
+          <button mat-icon-button (click)="showLayerInformation('Mitigation measure')">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        @if(mitigationMeasuresInformation){
+          <p class="formContainer">{{mitigationMeasureDefinition}}</p>
+        } 
+      </div>
+      
+    </section>
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialogActions">
+    <button class="actionButton" mat-button (click)="simulateFloodExtent()">Simulate</button>
+    <button class="actionButton" mat-button (click)="closeDialog()">Cancel</button>
+  </mat-dialog-actions> 
+</div>

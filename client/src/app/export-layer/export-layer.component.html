@@ -1,0 +1,33 @@
+<div class="dialogContainer">
+    <h2 mat-dialog-title>Export layer</h2>
+    
+    <mat-dialog-content>
+        <!-- If comparing scenarios, show scenario selection -->
+        @if(compareScenarios){
+            <p>Select the scenario:</p>
+            <form class="fieldForm">
+                <label><b>Active scenario:</b></label>
+                <mat-form-field>
+                <mat-select id="scenario">
+                    <mat-option value="baseScenario">Base scenario</mat-option>
+                    <mat-option value="secondScenario">Second scenario</mat-option>
+                </mat-select>
+                </mat-form-field>
+            </form>
+        }
+
+        <section class="downloadLayers" [formGroup]="layers">
+            <!-- Show the layers that can be downloaded -->
+            <h4>Select the layers to download:</h4>
+            <mat-checkbox checkboxPosition="before" formControlName="floodExtentFirst">Flood extent (First)</mat-checkbox>
+            <mat-checkbox checkboxPosition="before" formControlName="floodExtentSecond">Flood extent (Second)</mat-checkbox>
+            <mat-checkbox checkboxPosition="before" formControlName="floodExtentThird">Flood extent (Third)</mat-checkbox>
+            <mat-checkbox checkboxPosition="before" formControlName="mitigationMeasures">Mitigation measures</mat-checkbox>
+        </section>
+    </mat-dialog-content>
+    
+    <mat-dialog-actions class="dialogActions">
+        <button mat-button mat-dialog-close cdkFocusInitial (click)="onSave()">Download</button>
+        <button mat-button (click)="closeDialog()">Cancel</button>
+    </mat-dialog-actions>
+</div>

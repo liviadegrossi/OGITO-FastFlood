@@ -1,0 +1,22 @@
+<div id="application-container">
+  <div class="toolbarContainer">
+    <span class="toolbarTitle">OGITO FastFlood</span>
+    <div class="toolbarFunctionalities">
+      <button mat-button class="buttonFunctionalities" (click)="updateUserCurrentLocation()" aria-labelledby="Zoom to the current location">
+        <mat-icon>home</mat-icon>
+        <span>Home</span>
+      </button>
+      <button mat-button class="buttonFunctionalities" (click)="toggleFullScreen()" aria-labelledby="Toggle fullscreen mode">
+        <mat-icon>fullscreen</mat-icon>
+        <span>Fullscreen</span>
+      </button>
+    </div>
+  </div>
+  <div class="applicationContent">
+    <app-map></app-map>
+    <app-toolbar></app-toolbar>
+  </div>
+</div>
+
+
+

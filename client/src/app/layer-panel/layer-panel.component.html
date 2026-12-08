@@ -1,0 +1,614 @@
+<mat-card class="layerPanel" cdkDrag >
+  <mat-card-header>
+    <mat-card-title class="layerPanelTitle">Layers</mat-card-title>
+  </mat-card-header>
+  
+  <mat-divider></mat-divider>
+
+  <mat-card-content class="layerPanelContent">
+
+    <ng-container *ngIf="!compareScenarios">
+      <!-- Correspond to the study area of the base scenario -->
+      <div class="layerSection"> 
+        <div class="layerContainer">
+          <mat-checkbox togglePosition="before" 
+            [(checked)]="layers.STUDY_AREA.VISIBLE" 
+            (change)="updateLayerVisibility($event, layers.STUDY_AREA.TITLE)">
+            {{layers.STUDY_AREA.TITLE}}
+          </mat-checkbox>
+          <button mat-icon-button *ngIf="layers.STUDY_AREA.VISIBLE" (click)="updateElevationDataset()">
+            <mat-icon>edit</mat-icon>
+          </button>
+          <button mat-icon-button *ngIf="layers.STUDY_AREA.VISIBLE" (click)="deleteLayer(layers.STUDY_AREA.TITLE)">
+            <mat-icon>delete</mat-icon>
+          </button>
+          <button mat-icon-button *ngIf="layers.STUDY_AREA.VISIBLE" (click)="showLayerInformation(layers.STUDY_AREA.TITLE)">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        <section class="formContainer" *ngIf="studyAreaInformation">
+          <div class="formField">
+            <label><b>Elevation dataset:</b></label>
+            <p>{{studyAreaMetadata.elevationDataset}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Elevation resolution:</b></label>
+            <p>{{studyAreaMetadata.elevationResolution}}</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Correspond to the first simulation of the flood extent (FLOOD_EXTENT_FIRST) -->
+      <div class="layerSection">
+        <div class="layerContainer">
+          <mat-checkbox togglePosition="before" 
+            [(checked)]="layers.FLOOD_EXTENT_FIRST.VISIBLE" 
+            (change)="updateLayerVisibility($event, layers.FLOOD_EXTENT_FIRST.TITLE)">
+            {{layers.FLOOD_EXTENT_FIRST.TITLE}}
+          </mat-checkbox>
+          <button mat-icon-button *ngIf="layers.FLOOD_EXTENT_FIRST.VISIBLE" (click)="showLayerInformation(layers.FLOOD_EXTENT_FIRST.TITLE)">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        <section class="layerInformation" *ngIf="floodExtentFirstInformation">
+          <div class="formField">
+            <label><b>Elevation dataset:</b></label>
+            <p>{{floodExtentFirstMetadata.elevationDataset}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Elevation resolution:</b></label>
+            <p>{{floodExtentFirstMetadata.elevationResolution}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Rainfall duration (hours):</b></label>
+            <p>{{floodExtentFirstMetadata.rainfallDuration}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Rainfall intensity (mm/h):</b></label>
+            <p>{{floodExtentFirstMetadata.rainfallIntensity}}</p>
+          </div>
+          <div class="fieldForm">
+            <label><b>Mitigation measure:</b></label><br>
+            <p>{{floodExtentFirstMetadata.mitigationMeasures}}</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Correspond to the second simulation of the flood extent (FLOOD_EXTENT_SECOND) -->
+      <div> 
+        <div class="layerContainer">
+          <mat-checkbox togglePosition="before" 
+            [(checked)]="layers.FLOOD_EXTENT_SECOND.VISIBLE" 
+            (change)="updateLayerVisibility($event, layers.FLOOD_EXTENT_SECOND.TITLE)">
+            {{layers.FLOOD_EXTENT_SECOND.TITLE}}
+          </mat-checkbox>
+          <button mat-icon-button *ngIf="layers.FLOOD_EXTENT_SECOND.VISIBLE" (click)="showLayerInformation(layers.FLOOD_EXTENT_SECOND.TITLE)">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        <section class="layerInformation" *ngIf="floodExtentSecondInformation">
+          <div class="formField">
+            <label><b>Elevation dataset:</b></label>
+            <p>{{floodExtentSecondMetadata.elevationDataset}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Elevation resolution:</b></label>
+            <p>{{floodExtentSecondMetadata.elevationResolution}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Rainfall duration (hours):</b></label>
+            <p>{{floodExtentSecondMetadata.rainfallDuration}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Rainfall intensity (mm/h):</b></label>
+            <p>{{floodExtentSecondMetadata.rainfallIntensity}}</p>
+          </div>
+          <div class="fieldForm">
+            <label><b>Mitigation measure:</b></label>
+            <p>{{floodExtentSecondMetadata.mitigationMeasures}}</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Correspond to the last simulation of the flood extent (FLOOD_EXTENT_THIRD) -->
+      <div>
+        <div class="layerContainer">
+          <mat-checkbox togglePosition="before" 
+            [(checked)]="layers.FLOOD_EXTENT_THIRD.VISIBLE" 
+            (change)="updateLayerVisibility($event, layers.FLOOD_EXTENT_THIRD.TITLE)">
+            {{layers.FLOOD_EXTENT_THIRD.TITLE}}
+          </mat-checkbox>
+          <button mat-icon-button *ngIf="layers.FLOOD_EXTENT_THIRD.VISIBLE" (click)="showLayerInformation(layers.FLOOD_EXTENT_THIRD.TITLE)">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        <section class="layerInformation" *ngIf="floodExtentThirdInformation">
+          <div class="formField">
+            <label><b>Elevation dataset:</b></label>
+            <p>{{floodExtentThirdMetadata.elevationDataset}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Elevation resolution:</b></label>
+            <p>{{floodExtentThirdMetadata.elevationResolution}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Rainfall duration (hours):</b></label>
+            <p>{{floodExtentThirdMetadata.rainfallDuration}}</p>
+          </div>
+          <div class="formField">
+            <label><b>Rainfall intensity (mm/h):</b></label>
+            <p>{{floodExtentThirdMetadata.rainfallIntensity}}</p>
+          </div>
+          <div class="fieldForm">
+            <label><b>Mitigation measure:</b></label>
+            <p>{{floodExtentThirdMetadata.mitigationMeasures}}</p>
+          </div>
+        </section>
+      </div>
+
+      <!-- Correspond to the sketch measure layer -->
+      <div class="layerContainer">
+        <mat-checkbox togglePosition="before" 
+          [(checked)]="layers.SKETCH_MEASURE.VISIBLE" 
+          (change)="updateLayerVisibility($event, layers.SKETCH_MEASURE.TITLE)">
+          {{layers.SKETCH_MEASURE.TITLE}}
+        </mat-checkbox>
+      </div>
+
+      <!-- Correspond to the mitigation measure layer -->
+      <div> 
+        <div class="layerContainer">
+          <mat-checkbox togglePosition="before" 
+            [(checked)]="layers.MITIGATION_MEASURE.VISIBLE" 
+            (change)="updateLayerVisibility($event, layers.MITIGATION_MEASURE.TITLE)">
+            {{layers.MITIGATION_MEASURE.TITLE}}
+          </mat-checkbox>
+          <button mat-icon-button *ngIf="layers.MITIGATION_MEASURE.VISIBLE" (click)="showLayerInformation(layers.MITIGATION_MEASURE.TITLE)">
+            <mat-icon>arrow_drop_down</mat-icon>
+          </button>
+        </div>
+        <section class="layerInformation" *ngIf="mitigationMeasureLegend">  
+          <div class="layerLegend">
+            <div style="background: rgba(214, 2, 182, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+            <span>Dam</span>
+          </div><br>
+          <div class="layerLegend">
+            <div style="background: rgba(214, 189, 2, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+            <span>Dike</span>
+          </div><br>
+          <div class="layerLegend">
+            <div style="background: rgba(2, 2, 214, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+            <span>Channel</span>
+          </div><br>
+          <div class="layerLegend">
+            <div style="background: rgba(0, 128, 0, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+            <span>Reservoir</span>
+          </div><br>
+        </section>
+      </div>
+
+      <!-- Correspond to the catchment information layer -->
+      <div class="layerContainer"> 
+        <mat-checkbox togglePosition="before" 
+          [(checked)]="layers.CATCHMENT.VISIBLE" 
+          (change)="updateLayerVisibility($event, layers.CATCHMENT.TITLE)">
+          {{layers.CATCHMENT.TITLE}}
+        </mat-checkbox>
+      </div>
+
+      <!-- Correspond to the elevation layer -->
+      <div class="layerContainer"> <!-- ELEVATION -->
+        <mat-checkbox togglePosition="before" 
+          [(checked)]="layers.ELEVATION.VISIBLE" 
+          (change)="updateLayerVisibility($event, layers.ELEVATION.TITLE)">
+          {{layers.ELEVATION.TITLE}}
+        </mat-checkbox>
+      </div>
+    </ng-container>
+
+    <!-- ============== COMPARE SCENARIOS =================== -->
+    <!-- mat-expansion-panel is shown when compareScenarios is true -->
+    <div class="layerPanelScenarios" *ngIf="compareScenarios">
+      <!-- ============== Layers of the base scenario ============== -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Base Scenario</mat-panel-title>
+        </mat-expansion-panel-header>
+          <!-- Correspond to the study area of the base scenario -->
+          <div class="layerSection"> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layers.STUDY_AREA.VISIBLE" 
+                (change)="updateLayerVisibility($event, layers.STUDY_AREA.TITLE)">
+                {{layers.STUDY_AREA.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layers.STUDY_AREA.VISIBLE" (click)="updateElevationDataset()">
+                <mat-icon>edit</mat-icon>
+              </button>
+              <button mat-icon-button *ngIf="layers.STUDY_AREA.VISIBLE" (click)="deleteLayer(layers.STUDY_AREA.TITLE)">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button mat-icon-button *ngIf="layers.STUDY_AREA.VISIBLE" (click)="showLayerInformation(layers.STUDY_AREA.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="studyAreaInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{studyAreaMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{studyAreaMetadata.elevationResolution}}</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Correspond to the first simulation of the flood extent of the base scenario(FLOOD_EXTENT_FIRST) -->
+          <div class="layerSection"> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layers.FLOOD_EXTENT_FIRST.VISIBLE" 
+                (change)="updateLayerVisibility($event, layers.FLOOD_EXTENT_FIRST.TITLE)">
+                {{layers.FLOOD_EXTENT_FIRST.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layers.FLOOD_EXTENT_FIRST.VISIBLE" (click)="showLayerInformation(layers.FLOOD_EXTENT_FIRST.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="floodExtentFirstInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{floodExtentFirstMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{floodExtentFirstMetadata.elevationResolution}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall duration (hours):</b></label>
+                <p>{{floodExtentFirstMetadata.rainfallDuration}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall intensity (mm/h):</b></label>
+                <p>{{floodExtentFirstMetadata.rainfallIntensity}}</p>
+              </div>
+              <div class="fieldForm">
+                <label><b>Mitigation measure:</b></label>
+                <p>{{floodExtentFirstMetadata.mitigationMeasures}}</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Correspond to the second simulation of the flood extent of the base scenario (FLOOD_EXTENT_SECOND) -->
+          <div>
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layers.FLOOD_EXTENT_SECOND.VISIBLE" 
+                (change)="updateLayerVisibility($event, layers.FLOOD_EXTENT_SECOND.TITLE)">
+                {{layers.FLOOD_EXTENT_SECOND.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layers.FLOOD_EXTENT_SECOND.VISIBLE" (click)="showLayerInformation(layers.FLOOD_EXTENT_SECOND.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="floodExtentSecondInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{floodExtentSecondMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{floodExtentSecondMetadata.elevationResolution}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall duration (hours):</b></label>
+                <p>{{floodExtentSecondMetadata.rainfallDuration}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall intensity (mm/h):</b></label>
+                <p>{{floodExtentSecondMetadata.rainfallIntensity}}</p>
+              </div>
+              <div class="fieldForm">
+                <label><b>Mitigation measure:</b></label>
+                <p>{{floodExtentSecondMetadata.mitigationMeasures}}</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Correspond to the last simulation of the flood extent of the base scenario(FLOOD_EXTENT_THIRD) -->
+          <div> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layers.FLOOD_EXTENT_THIRD.VISIBLE" 
+                (change)="updateLayerVisibility($event, layers.FLOOD_EXTENT_THIRD.TITLE)">
+                {{layers.FLOOD_EXTENT_THIRD.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layers.FLOOD_EXTENT_THIRD.VISIBLE" (click)="showLayerInformation(layers.FLOOD_EXTENT_THIRD.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="floodExtentThirdInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{floodExtentThirdMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{floodExtentThirdMetadata.elevationResolution}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall duration (hours):</b></label>
+                <p>{{floodExtentThirdMetadata.rainfallDuration}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall intensity (mm/h):</b></label>
+                <p>{{floodExtentThirdMetadata.rainfallIntensity}}</p>
+              </div>
+              <div class="fieldForm">
+                <label><b>Mitigation measure:</b></label>
+                <p>{{floodExtentThirdMetadata.mitigationMeasures}}</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Correspond to the sketch measure layer of the base scenario -->
+          <div class="layerContainer"> 
+            <mat-checkbox togglePosition="before" 
+              [(checked)]="layers.SKETCH_MEASURE.VISIBLE" 
+              (change)="updateLayerVisibility($event, layers.SKETCH_MEASURE.TITLE)">
+              {{layers.SKETCH_MEASURE.TITLE}}
+            </mat-checkbox>
+          </div>
+
+          <!-- Correspond to the mitigation measure layer of the base scenario -->
+          <div> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layers.MITIGATION_MEASURE.VISIBLE" 
+                (change)="updateLayerVisibility($event, layers.MITIGATION_MEASURE.TITLE)">
+                {{layers.MITIGATION_MEASURE.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layers.MITIGATION_MEASURE.VISIBLE" (click)="showLayerInformation(layers.MITIGATION_MEASURE.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="mitigationMeasureLegend">  
+              <div class="layerLegend">
+                <div style="background: rgba(214, 2, 182, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Dam</span>
+              </div><br>
+              <div class="layerLegend">
+                <div style="background: rgba(214, 189, 2, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Dike</span>
+              </div><br>
+              <div class="layerLegend">
+                <div style="background: rgba(2, 2, 214, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Channel</span>
+              </div><br>
+              <div class="layerLegend">
+                <div style="background: rgba(0, 128, 0, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Reservoir</span>
+              </div><br>
+            </section>
+          </div>
+
+          <!-- Correspond to the catchment information layer of the base scenario-->
+          <div class="layerContainer">
+            <mat-checkbox togglePosition="before" 
+              [(checked)]="layers.CATCHMENT.VISIBLE" 
+              (change)="updateLayerVisibility($event, layers.CATCHMENT.TITLE)">
+              {{layers.CATCHMENT.TITLE}}
+            </mat-checkbox>
+          </div>
+
+          <!-- Correspond to the elevation layer of the base scenario -->
+          <div class="layerContainer"> 
+            <mat-checkbox togglePosition="before" 
+              [(checked)]="layers.ELEVATION.VISIBLE" 
+              (change)="updateLayerVisibility($event, layers.ELEVATION.TITLE)">
+              {{layers.ELEVATION.TITLE}}
+            </mat-checkbox>
+          </div>
+      </mat-expansion-panel>
+
+      <!-- ============== Layers of the second scenario ============== -->
+      <mat-expansion-panel>
+        <mat-expansion-panel-header>
+          <mat-panel-title>Second Scenario</mat-panel-title>
+        </mat-expansion-panel-header>
+
+          <!-- Correspond to the study area of the second scenario (the same study area as the base scenario) -->
+          <div class="layerSection"> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layers.STUDY_AREA.VISIBLE" 
+                (change)="updateLayerVisibility($event, layers.STUDY_AREA.TITLE)">
+                {{layers.STUDY_AREA.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layers.STUDY_AREA.VISIBLE" (click)="showLayerInformation(layers.STUDY_AREA.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="studyAreaInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{studyAreaMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{studyAreaMetadata.elevationResolution}}</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Correspond to the first simulation of the flood extent of the second scenario -->
+          <div class="layerSection"> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layers.FLOOD_EXTENT_FIRST.VISIBLE" 
+                (change)="updateLayerVisibility($event, layers.FLOOD_EXTENT_FIRST.TITLE)">
+                {{layers.FLOOD_EXTENT_FIRST.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layers.FLOOD_EXTENT_FIRST.VISIBLE" (click)="showLayerInformation(layers.FLOOD_EXTENT_FIRST.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="floodExtentFirstInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{floodExtentFirstSecMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{floodExtentFirstSecMetadata.elevationResolution}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall duration (hours):</b></label>
+                <p>{{floodExtentFirstSecMetadata.rainfallDuration}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall intensity (mm/h):</b></label>
+                <p>{{floodExtentFirstSecMetadata.rainfallIntensity}}</p>
+              </div>
+              <div class="fieldForm">
+                <label><b>Mitigation measure:</b></label>
+                <p>{{floodExtentFirstSecMetadata.mitigationMeasures}}</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Correspond to the second simulation of the flood extent of the second scenario -->
+          <div>
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layersSecondScenario.FLOOD_EXTENT_SECOND.VISIBLE" 
+                (change)="updateLayerVisibility($event, layersSecondScenario.FLOOD_EXTENT_SECOND.TITLE, 'Second scenario')">
+                {{layersSecondScenario.FLOOD_EXTENT_SECOND.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layersSecondScenario.FLOOD_EXTENT_SECOND.VISIBLE" (click)="showLayerInformation(layersSecondScenario.FLOOD_EXTENT_SECOND.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="floodExtentSecondInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{floodExtentSecondSecMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{floodExtentSecondSecMetadata.elevationResolution}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall duration (hours):</b></label>
+                <p>{{floodExtentSecondSecMetadata.rainfallDuration}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall intensity (mm/h):</b></label>
+                <p>{{floodExtentSecondSecMetadata.rainfallIntensity}}</p>
+              </div>
+              <div class="fieldForm">
+                <label><b>Mitigation measure:</b></label>
+                <p>{{floodExtentSecondSecMetadata.mitigationMeasures}}</p>
+              </div>
+            </section>
+          </div>
+
+          <!-- Correspond to the last simulation of the flood extent of the second scenario -->
+          <div> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layersSecondScenario.FLOOD_EXTENT_THIRD.VISIBLE" 
+                (change)="updateLayerVisibility($event, layersSecondScenario.FLOOD_EXTENT_THIRD.TITLE, 'Second scenario')">
+                {{layersSecondScenario.FLOOD_EXTENT_THIRD.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layersSecondScenario.FLOOD_EXTENT_THIRD.VISIBLE" (click)="showLayerInformation(layersSecondScenario.FLOOD_EXTENT_THIRD.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="floodExtentThirdInformation">
+              <div class="formField">
+                <label><b>Elevation dataset:</b></label>
+                <p>{{floodExtentThirdSecMetadata.elevationDataset}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Elevation resolution:</b></label>
+                <p>{{floodExtentThirdSecMetadata.elevationResolution}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall duration (hours):</b></label>
+                <p>{{floodExtentThirdSecMetadata.rainfallDuration}}</p>
+              </div>
+              <div class="formField">
+                <label><b>Rainfall intensity (mm/h):</b></label>
+                <p>{{floodExtentThirdSecMetadata.rainfallIntensity}}</p>
+              </div>
+              <div class="fieldForm">
+                <label><b>Mitigation measure:</b></label>
+                <p>{{floodExtentThirdSecMetadata.mitigationMeasures}}</p>
+              </div>
+            </section>
+          </div>
+          <!-- Correspond to the sketch measure layer of the second scenario -->
+          <div class="layerContainer"> 
+            <mat-checkbox togglePosition="before" 
+              [(checked)]="layersSecondScenario.SKETCH_MEASURE.VISIBLE" 
+              (change)="updateLayerVisibility($event, layersSecondScenario.SKETCH_MEASURE.TITLE, 'Second scenario')">
+              {{layersSecondScenario.SKETCH_MEASURE.TITLE}}
+            </mat-checkbox>
+          </div>
+
+          <!-- Correspond to the mitigation measure layer of the second scenario-->
+          <div> 
+            <div class="layerContainer">
+              <mat-checkbox togglePosition="before" 
+                [(checked)]="layersSecondScenario.MITIGATION_MEASURE.VISIBLE" 
+                (change)="updateLayerVisibility($event, layersSecondScenario.MITIGATION_MEASURE.TITLE, 'Second scenario')">
+                {{layers.MITIGATION_MEASURE.TITLE}}
+              </mat-checkbox>
+              <button mat-icon-button *ngIf="layersSecondScenario.MITIGATION_MEASURE.VISIBLE" (click)="showLayerInformation(layersSecondScenario.MITIGATION_MEASURE.TITLE)">
+                <mat-icon>arrow_drop_down</mat-icon>
+              </button>
+            </div>
+            <section class="layerInformation" *ngIf="mitigationMeasureLegend">  
+              <div class="layerLegend">
+                <div style="background: rgba(214, 2, 182, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Dam</span>
+              </div><br>
+              <div class="layerLegend">
+                <div style="background: rgba(214, 189, 2, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Dike</span>
+              </div><br>
+              <div class="layerLegend">
+                <div style="background: rgba(2, 2, 214, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Channel</span>
+              </div><br>
+              <div class="layerLegend">
+                <div style="background: rgba(0, 128, 0, 0.7); width: 20px; height: 20px; display: inline-block;"></div>
+                <span>Reservoir</span>
+              </div><br>
+            </section>
+          </div>
+
+          <!-- Correspond to the catchment information layer -->
+          <div class="layerContainer"> 
+            <mat-checkbox togglePosition="before" 
+              [(checked)]="layersSecondScenario.CATCHMENT.VISIBLE" 
+              (change)="updateLayerVisibility($event, layersSecondScenario.CATCHMENT.TITLE, 'Second scenario')">
+              {{layersSecondScenario.CATCHMENT.TITLE}}
+            </mat-checkbox>
+          </div>
+
+          <!-- Correspond to the elevation layer -->
+          <div class="layerContainer"> 
+            <mat-checkbox togglePosition="before" 
+              [(checked)]="layersSecondScenario.ELEVATION.VISIBLE" 
+              (change)="updateLayerVisibility($event, layersSecondScenario.ELEVATION.TITLE, 'Second scenario')">
+              {{layersSecondScenario.ELEVATION.TITLE}}
+            </mat-checkbox>
+          </div>
+      </mat-expansion-panel>
+    </div>
+  </mat-card-content>
+</mat-card>
+

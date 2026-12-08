@@ -1,0 +1,48 @@
+
+<mat-card class ="toolbar" cdkDrag tabindex="0">
+  <mat-card-header></mat-card-header>
+  <mat-divider></mat-divider>
+  <mat-card-content class="applicationFunctionalities">
+
+    <button mat-button class="buttonFunctionalities" (click)="defineStudyArea()" aria-labelledby="Define the study area">
+      <mat-icon>area_chart</mat-icon>
+      <span>Study area</span>
+    </button>
+
+    <button mat-button class="buttonFunctionalities" (click)="defineRainfallEvent()" aria-labelledby="Define the rainfall event">
+      <mat-icon >rainy</mat-icon>
+      <span>Rainfall event</span>
+    </button>
+
+    <button mat-button class="buttonFunctionalities" (click)="simulateFloodExtent()" aria-labelledby="Simulate the flood extent">
+      <mat-icon svgIcon="fastflood"></mat-icon>
+      <span>Flood simulation</span>
+    </button>
+
+    <button mat-button class="buttonFunctionalities" (click)="calibrateFloodModel()" aria-labelledby="Set model parameters">
+      <mat-icon>my_location</mat-icon>
+      <span>Simulation parameters</span>
+    </button>
+
+    <button mat-button class="buttonFunctionalities" (click)="addMitigationMeasure('Sketch measure')" aria-labelledby="Sketch a mitigation measure" >
+      <mat-icon >layers</mat-icon>
+      <span>Sketch measure</span>
+    </button> 
+
+    <button mat-button class="buttonFunctionalities" (click)="addMitigationMeasure('Mitigation measure')" aria-labelledby="Add a mitigation measure">
+      <mat-icon >layers</mat-icon>
+      <span>Mitigation measure</span>
+    </button>
+
+    <button mat-button class="buttonFunctionalities" (click)="compareScenarios()" aria-labelledby="Compare different rainfall and mitigation scenarios">
+      <mat-icon>splitscreen_landscape</mat-icon>
+      <span>Compare scenarios</span>
+    </button>
+
+    <button mat-button class="buttonFunctionalities" (click)="exportLayer()" aria-labelledby="Export a layer to a file">
+      <mat-icon>download</mat-icon>
+      <span>Export layer</span>
+    </button>
+
+  </mat-card-content>
+</mat-card>

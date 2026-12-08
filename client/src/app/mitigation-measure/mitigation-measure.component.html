@@ -1,0 +1,48 @@
+<div class="addMeasureDialogContainer">
+
+  <!-- Dialog to add or sketch a mitigation measure -->
+  <h2 *ngIf="layerTitle === 'Mitigation measure'" mat-dialog-title>Add mitigation measure</h2>
+  <h2 *ngIf="layerTitle === 'Sketch measure'" mat-dialog-title>Sketch mitigation measure</h2>
+  <mat-dialog-content class="dialogContentContainer">
+    <!-- Form to select the active scenario if comparing scenarios -->
+    @if(compareScenarios){
+      <form class="formField">
+        <label><b>Active scenario:</b></label>
+        <mat-form-field>
+          <mat-select id="activeScenario" [(value)]="activeScenario">
+            <mat-option value="baseScenario">Base scenario</mat-option>
+            <mat-option value="secondScenario">Second scenario</mat-option>
+          </mat-select>
+        </mat-form-field>
+      </form>
+    } 
+
+    <label><b> Mitigation measure:</b></label>
+    <div class="mitigationMeasuresContainer">
+      <button matButton class="mitigationMeasure" (click)="typeMeasure = 'Dike'"> 
+        <!-- <mat-icon svgIcon="dike"></mat-icon> -->
+        <span>Dike</span>
+      </button>
+      <button matButton class="mitigationMeasure" (click)="typeMeasure = 'Dam'"> 
+        <!-- <mat-icon svgIcon="dam"></mat-icon> -->
+        <span>Dam</span>
+      </button>
+      <button matButton class="mitigationMeasure" (click)="typeMeasure = 'Channel'"> 
+        <!-- <mat-icon svgIcon="channel"></mat-icon> -->
+        <span>Channel</span>
+      </button>
+      <button matButton class="mitigationMeasure" (click)="typeMeasure = 'Reservoir'"> 
+        <!-- <mat-icon svgIcon="reservoir"></mat-icon> -->
+        <span>Reservoir</span>
+      </button>
+    </div>
+  </mat-dialog-content>
+  <mat-dialog-actions class="dialogActions">
+    <button *ngIf="layerTitle === 'Mitigation measure'" class="actionButton" mat-button [mat-dialog-close]="typeMeasure" (click)="drawingMeasure(typeMeasure)">Add</button>
+    <button *ngIf="layerTitle === 'Sketch measure'" class="actionButton" mat-button [mat-dialog-close]="typeMeasure" (click)="drawingMeasure(typeMeasure)">Sketch</button>
+    <button class="actionButton" mat-button (click)="closeDialog()">Cancel</button>
+  </mat-dialog-actions> 
+</div>
+
+
+

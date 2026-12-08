@@ -1,0 +1,12 @@
+.formField{
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin-top: 12px;
+}
+
+.dialogActions {
+  display: flex;
+  flex-direction: row;
+  justify-content: flex-end;
+}
