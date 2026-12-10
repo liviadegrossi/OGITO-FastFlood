@@ -54,7 +54,7 @@ app.post('/retrieveGeotiffFile',
 );
 
 // Serve the flood extent file 
-app.use('/floodextent', express.static(directoryPath));
+app.use('/floodExtent', express.static(directoryPath));
 
 //Listen for connections on the specified port
 app.listen(PORT, () => {

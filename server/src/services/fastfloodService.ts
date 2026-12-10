@@ -46,7 +46,7 @@ export async function simulateFloodExtent(bbox: number[]) {
             status_code: 200,
             message: 'Flood simulation completed successfully',
             data: {
-                url: floodExtentUrl
+                floodExtentUrl: floodExtentUrl
             }
         }
 

@@ -16,7 +16,7 @@ export async function convertFloodCategoriesHandler(request: Request, response: 
         const file = convertFile.stdout.slice(startIndex).trim();
         const baseUrl = process.env.BASE_URL;
         const fileUrl = new URL(
-            `/floodextent/${encodeURIComponent(file)}`,
+            `/floodExtent/${encodeURIComponent(file)}`,
             baseUrl
         ).toString();
 
@@ -40,7 +40,7 @@ export async function convertFloodCategoriesHandler(request: Request, response: 
 }
 
 // Controller function to handle the retrieval and conversion of a GeoTIFF file from a provided URL
-export async function retrieveAndConvertGeotiffHandler(request: Request, response: Response) {
+export async function retrieveAndConvertGeotiffHandler(request: Request, _response: Response) {
 
     const floodCategories = [0.0, 0.05, 0.5, 1.0, 10.0];
     const geotiffUrl = request.body.geotiffURL;
@@ -69,7 +69,7 @@ export async function retrieveAndConvertGeotiffHandler(request: Request, respons
         const file = convertFile.stdout.slice(startIndex).trim();
         const baseUrl = process.env.BASE_URL;
         const fileUrl = new URL(
-            `/floodextent/${encodeURIComponent(file)}`,
+            `/floodExtent/${encodeURIComponent(file)}`,
             baseUrl
         ).toString();
 
