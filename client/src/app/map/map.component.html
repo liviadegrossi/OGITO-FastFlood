@@ -1,0 +1,70 @@
+<!-- Layout for the base scenario -->
+ @if(!compareScenarios){
+    <!-- Container for the map -->
+    <div class="map" id="map" oncontextmenu="return false"></div>
+ } @else {
+     <!-- Container for the base map -->
+    <div class="mapContainer">
+        <div class="scenarioContainer" id="containerBaseScenario">
+            <div class="scenario">
+                <h3>Base scenario</h3>
+                <div class="mapScenario" id="mapBaseScenario" oncontextmenu="return false"></div>
+            </div>
+            
+        </div>
+
+        <!-- Container for the second map -->
+        <div class="scenarioContainer" id="containerSecondScenario"> <!-- Split the screen in half -->
+            <div class="scenario">
+                <h3>Second scenario</h3>
+                <div class="mapScenario" id="mapSecondScenario" oncontextmenu="return false"></div>
+            </div>
+            
+            
+        </div>
+    </div>
+ }
+
+<!-- Display the feature information and allows the user to delete it (Base scenario) -->
+<div id="popup" class="ol-popup">
+    <div class="ol-popup-buttons">
+        <a href="#" id="popup-delete" (click)="deleteFeature('Base scenario')">
+            <button mat-icon-button class="material-icons">delete</button>
+        </a>
+        <a href="#" id="popup-closer">
+            <button mat-icon-button class="material-icons">close</button>
+        </a>
+    </div>
+    <div id="popup-content"></div>
+</div>
+
+<!-- Display the feature information and allows the user to delete it (Second scenario) -->
+<div id="popupSecond" class="ol-popup">
+    <div class="ol-popup-buttons">
+        <a href="#" id="popup-delete-second" class="ol-popup-delete" (click)="deleteFeature('Second scenario')">
+            <button mat-icon-button class="material-icons">delete</button>
+        </a>
+        <a href="#" id="popup-closer-second" class="ol-popup-closer">
+            <button mat-icon-button class="material-icons">close</button>
+        </a>
+    </div>
+    <div id="popup-content-second"></div>
+</div>
+
+<!-- Display the flood level (meters) along with its corresponding color -->
+<!-- Should only be available when the flood extent layer has been defined -->
+<div class="floodLegend" id="floodLevel" *ngIf="floodExtentActive"> 
+    <div class="floodLegendTitle">
+        <h4>Flood height (in meters)</h4>
+        <button mat-icon-button (click)="editFloodCategories()">
+            <mat-icon>edit</mat-icon>
+        </button> 
+    </div>
+    <div style="background: #eff3ff; width: 20px; height: 20px; display: inline-block;"></div><span> {{floodCategory[0]}} m</span><br> <!--More transparent-->
+    <div style="background: #bdd7e7; width: 20px; height: 20px; display: inline-block;"></div><span> {{floodCategory[1]}} m</span><br>
+    <div style="background: #6baed6; width: 20px; height: 20px; display: inline-block;"></div><span> {{floodCategory[2]}} m</span><br>
+    <div style="background: #3182bd; width: 20px; height: 20px; display: inline-block;"></div><span> {{floodCategory[3]}} m</span><br>
+    <div style="background: #08519c; width: 20px; height: 20px; display: inline-block;"></div><span> {{floodCategory[4]}} m</span><br>
+</div>
+
+<app-layer-panel></app-layer-panel>
