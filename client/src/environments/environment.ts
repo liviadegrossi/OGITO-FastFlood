@@ -2,7 +2,7 @@
 // `ng build --prod` replaces `environment.ts` with `environment.prod.ts`.
 // The list of file replacements can be found in `angular.json`.
 
-import { ApplicationSettings } from "src/app/models/ApplicationSettings";
+import { ApplicationSettings } from "../app/models/ApplicationSettings";
 
 export const environment = {
   production: false
