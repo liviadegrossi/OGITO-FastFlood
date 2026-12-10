@@ -1,0 +1,52 @@
+<div class="rainfallDialogContainer">
+    <h2 mat-dialog-title>Compare scenarios</h2>
+    <mat-dialog-content class="'dialogContent">
+        <p>To compare two scenarios, select one of the following assumptions:</p>
+        <mat-radio-group class="dialogAssumptions"  [(ngModel)]="scenarioAssumption">
+            <mat-radio-button value="precipitationScenario"><b>Precipitation scenario: </b>it keeps the same mitigation measures and defines a new rainfall event</mat-radio-button>
+                <div class="rainfallEventsContainer">
+                    <!-- ============= Base scenario ============= -->
+                    <form>
+                        <label><b>Base scenario</b></label>
+                        <div class="formField">
+                            <label>Rainfall intensity (mm/h): </label>
+                            <mat-form-field>
+                                <input matInput id="rainfallIntensity" type="number" value="{{rainfallIntensityBaseScenario}}" readonly/>
+                            </mat-form-field>
+                        </div>
+            
+                        <div class="formField">
+                            <label>Rainfall duration (hours): </label>
+                            <mat-form-field>
+                                <input matInput id="rainfallDuration" type="number" value="{{rainfallDurationBaseScenario}}" readonly>
+                            </mat-form-field>
+                        </div>
+                    </form>
+
+                    <!-- ============= Second scenario ============= -->
+                    <form>
+                        <label><b>Second scenario</b></label>
+                        <div class="formField">
+                            <label>Rainfall intensity (mm/h): </label>
+                            <mat-form-field>
+                                <input matInput id="rainfallIntensity" type="number" value="{{rainfallIntensitySecondScenario}}" min="0"/>
+                            </mat-form-field>
+                        </div>
+            
+                        <div class="formField">
+                            <label>Rainfall duration (hours): </label>
+                            <mat-form-field>
+                                <input matInput id="rainfallDuration" type="number" value="{{rainfallDurationSecondScenario}}" min="1">
+                            </mat-form-field>
+                        </div>
+                    </form>
+                </div>    
+            <mat-radio-button value="mitigationScenario"><b>Mitigation measure scenario: </b>it keeps the same rainfall event and defines new mitigation measures</mat-radio-button>
+        </mat-radio-group>
+    </mat-dialog-content>
+    
+    <mat-dialog-actions class="dialogActions">
+        <button mat-button class="actionButton" (click)="compareScenarios()" [disabled]="!scenarioAssumption">Compare</button>
+        <button mat-button class="actionButton" (click)="closeDialog()">Cancel</button>
+    </mat-dialog-actions>
+</div>

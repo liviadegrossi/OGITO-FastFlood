@@ -1,0 +1,10 @@
+<h2 mat-dialog-title>Delete layer</h2>
+@if(layer == 'study area'){
+    <mat-dialog-content>By deleting the {{layer}} layer, all the other layers will also be deleted. Do you want to delete the {{layer}} layer?</mat-dialog-content>
+} @else {
+    <mat-dialog-content>Do you want to delete the {{layer}} layer?</mat-dialog-content>
+}
+<mat-dialog-actions class="dialogActions">
+    <button mat-button cdkFocusInitial (click)="deleteLayer()">Delete</button>
+    <button mat-button (click)="close()">Close</button>
+</mat-dialog-actions>

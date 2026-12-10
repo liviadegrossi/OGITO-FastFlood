@@ -1,0 +1,13 @@
+<div class="simulationDialogContainer">
+    <h2 mat-dialog-title>Simulate flood extent</h2>
+    <mat-dialog-content class="dialogContentContainer">
+        <p>To simulate the flood extent, a study area must be defined.</p>
+        <button class="layer" mat-fab extended (click)="defineStudyArea()"> 
+          <mat-icon>area_chart</mat-icon>
+          Select study area 
+        </button>
+    </mat-dialog-content>
+    <mat-dialog-actions class="dialogActions">
+      <button class="actionButton" mat-button (click)="closeDialog()">Cancel</button>
+    </mat-dialog-actions> 
+  </div>

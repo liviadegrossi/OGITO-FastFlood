@@ -1,0 +1,30 @@
+<div class="calibrateDialogContainer">
+    <h2 mat-dialog-title>Simulation parameters</h2>
+    <div mat-dialog-content>
+        <!-- Let users know that default values will be used in case the layer is not set -->
+        <mat-tab-group>
+            <mat-tab label="Infiltration">
+                <form class="formField">
+                    <!-- What is the default value for infiltration? -->
+                    <label>Infiltration value: </label>
+                    <mat-form-field >
+                        <input matNativeControl type="number" value="0.0" min="0" />
+                    </mat-form-field>
+                </form>
+            </mat-tab>
+
+            <mat-tab label="Land cover">
+                <form class="formField">
+                    <label>Manning coefficient: </label>
+                    <mat-form-field >
+                        <input matNativeControl type="number" value="0.06" />
+                    </mat-form-field>
+                </form>
+            </mat-tab>
+        </mat-tab-group>
+    </div>
+    <mat-dialog-actions class="dialogActions">
+        <button mat-button (click)="calibrateFloodModel()">Define</button>
+        <button mat-button (click)="closeDialog()">Cancel</button>
+    </mat-dialog-actions>
+</div>
