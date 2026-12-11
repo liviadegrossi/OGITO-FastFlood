@@ -53,7 +53,7 @@
 
 <!-- Display the flood level (meters) along with its corresponding color -->
 <!-- Should only be available when the flood extent layer has been defined -->
-<div class="floodLegend" id="floodLevel" *ngIf="floodExtentActive"> 
+<div class="floodLegend" id="floodLevel" *ngIf="showLegend"> 
     <div class="floodLegendTitle">
         <h4>Flood height (in meters)</h4>
         <button mat-icon-button (click)="editFloodCategories()">
