@@ -5,26 +5,6 @@ import { fileURLToPath } from 'node:url';
 import { FLOOD_LAYER_NAME_REGEX, GEOTIFF_FILE_NAME_REGEX } from '../constants';
 import { validateAscendingCategoriesValues, validateCategoriesValues } from '../utils/utils';
 
-// export function logTestingRequest(req: Request, _res: Response, next: NextFunction) {
-
-//     const requestBody = req.body;
-
-//     if (requestBody.number === 0) {
-//         console.log('Missing "number" field in request body');
-//         return _res.status(400).json({
-//             status_code: 400,
-//             message: "Missing 'number' field in request body.",
-//             error: {
-//                 details: "The request body must contain a 'number' field."
-//             }   
-//         });
-//     }
-
-//     console.log('Request received at /testing endpoint');
-//     next();
-
-// }
-
 // Validate the bounding box coordinates
 export function validateBBOX(request: Request, _response: Response, next: NextFunction) {
 
