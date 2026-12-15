@@ -1,6 +1,6 @@
 # Installation and Setup Guide
 
-The frontend of the OGITO-FastFlood was developed using [Angular](https://angular.dev/) (version 19) and [Openlayers](https://openlayers.org). To install and run the application, please follow the instructions detailed below.
+The frontend of the OGITO-FastFlood was developed using [Angular](https://angular.dev/) (version 19) and [OpenLayers](https://openlayers.org). To install and run the application, please follow the instructions detailed below.
 
 ## Prerequisites
 1. Angular 19.2
@@ -22,7 +22,7 @@ The OGITO-FastFlood has a configuration file (`src/assets/configuration/appsetti
   
 |  property | description  |  example |
 |---|---|---|
-| hostname | URL of the OGITO-FastFlood deplyoment | e.g "http://localhost:4200/" | 
+| hostname | URL of the OGITO-FastFlood deployment | e.g "http://localhost:4200/" | 
 <!-- or "https://ogito-fastflood.itc.utwente.nl/" | -->
 | floodExtent | URL of the service to retrieve a GeoTIFF file | e.g "http://localhost:3000/floodExtent" |
 <!-- or "https://ogito-fastflood.itc.utwente.nl/server/geotiff"  | -->
