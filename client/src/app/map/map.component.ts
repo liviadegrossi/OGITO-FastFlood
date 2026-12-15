@@ -200,6 +200,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
       */
       next: (data) => {
         this.activeScenario = data.activeScenario; 
+        console.log('Active scenario:', this.activeScenario);
         this.simulateFloodExtent(data.layers);
       },
       error: (error) => {
@@ -220,7 +221,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
        * Simulation represents the change of the elevation parameters for the study area
       */
       next: data => {
-        if(!this.studyArea) { 
+        if(!this.studyAreaActive) { 
           this.studyAreaActive = true;
           this.defineStudyArea(data.userFlowStart);
         } else {
@@ -1285,6 +1286,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
     */
 
     let geotiffUrl = '';
+    console.log('Simulating flood extent for layers:', layers);
 
     // Notify the user that the simulation is running in the background
     this.snackBarRef = this.snackBar.open('Please wait until the simulation completes', '', {
@@ -1295,6 +1297,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
 
     // Create the request body (JSON)
     const requestBody = this.formatRequestBodyFastFloodAPI(layers);
+    console.log('Request body for FastFlood API:', requestBody);
 
     // Request the FastFlood service to simulate the flood extent
     this.fastFloodService.simulateFloodExtent(requestBody).subscribe({
