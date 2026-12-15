@@ -14,12 +14,12 @@ export class ElevationComponent {
   userFlowStart: string = this.data.userFlowStart;
   datasets: string[] = ElevationDatasets.dataset;
   selectedDataset: string = 'Copernicus';
-  availableResolutions: string[] = [];
+  availableResolutions: string[] = ElevationDatasets.resolutions['Copernicus'];
   
   constructor(public dialogRef: MatDialogRef<ElevationComponent>){}
 
   updateDataset(){
-
+    console.log('Selected dataset:', this.selectedDataset);
     // Update the available resolutions based on the selected dataset
     switch(this.selectedDataset) {
       case this.datasets[0]: { // Copernicus
@@ -35,7 +35,7 @@ export class ElevationComponent {
         break;
       }
       default: {
-        this.selectedDataset = 'Copernicus'
+        this.availableResolutions = ElevationDatasets.resolutions['Copernicus'];
         break;
       }
     }
