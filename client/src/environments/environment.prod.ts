@@ -2,7 +2,8 @@ import { ApplicationSettings } from "../app/models/ApplicationSettings";
 
 
 export const environment = {
-  production: true
+  production: true,
+  apiBaseUrl: ''
 };
 
 export let settings: ApplicationSettings;

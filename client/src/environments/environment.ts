@@ -5,7 +5,8 @@
 import { ApplicationSettings } from "../app/models/ApplicationSettings";
 
 export const environment = {
-  production: false
+  production: false,
+  apiBaseUrl: 'http://localhost:3000'
 };
 
 export let settings: ApplicationSettings;

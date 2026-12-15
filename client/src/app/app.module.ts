@@ -29,6 +29,8 @@ import { DeleteLayerComponent } from './delete-layer/delete-layer.component';
 import { CompareScenariosComponent } from './compare-scenarios/compare-scenarios.component';
 import { FloodCategoriesComponent } from './flood-categories/flood-categories.component';
 import { ExportLayerComponent } from './export-layer/export-layer.component';
+import { API_BASE_URL } from './config/api-config.token';
+import { environment } from '../environments/environment';
 
 
 @NgModule({
@@ -67,7 +69,7 @@ import { ExportLayerComponent } from './export-layer/export-layer.component';
     MatListModule,
     MatButtonModule, 
   ],
-  providers: [LayerPanelComponent, provideHttpClient(withInterceptorsFromDi())],
+  providers: [LayerPanelComponent, provideHttpClient(withInterceptorsFromDi()), { provide: API_BASE_URL, useValue: environment.apiBaseUrl }],
   bootstrap: [AppComponent]
 })
 export class AppModule { }
