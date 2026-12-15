@@ -1,6 +1,6 @@
 import {type Request, type Response} from 'express';
-import { convertFloodCategories } from '../services/geotiffProcessingService';
-import { retrieveGeotiffFile } from '../services/fastfloodService';
+import { convertFloodCategories } from '../services/geotiffProcessingService.ts';
+import { retrieveGeotiffFile } from '../services/fastfloodService.ts';
 
 // Controller function to handle the conversion of flood categories for an existing GeoTIFF file
 export async function convertFloodCategoriesHandler(request: Request, response: Response) {

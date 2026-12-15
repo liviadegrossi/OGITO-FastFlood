@@ -2,13 +2,15 @@ import { type Request, type Response, type NextFunction } from 'express';
 import fs from "fs";
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { FLOOD_LAYER_NAME_REGEX, GEOTIFF_FILE_NAME_REGEX } from '../constants';
-import { validateAscendingCategoriesValues, validateCategoriesValues } from '../utils/utils';
+import { FLOOD_LAYER_NAME_REGEX, GEOTIFF_FILE_NAME_REGEX } from '../constants.ts';
+import { validateAscendingCategoriesValues, validateCategoriesValues } from '../utils/utils.ts';
 
 // Validate the bounding box coordinates
 export function validateBBOX(request: Request, _response: Response, next: NextFunction) {
 
-    const bbox: number[] = Array.from(Object.values(request.body.bbox));
+    const requestBody = (request.body);
+    const dDEM = requestBody.d_dem;
+    const bbox: number[] = Array.from(Object.values(dDEM.bbox));
 
     // Check if the bbox array has exactly 4 coordinates
     if(bbox.length !== 4){

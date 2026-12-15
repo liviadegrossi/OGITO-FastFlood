@@ -1,10 +1,10 @@
 import { type Request, type Response} from 'express';
-import { simulateFloodExtent } from '../services/fastfloodService';
+import { simulateFloodExtent } from '../services/fastfloodService.ts';
 
 export async function simulateFloodHandler(request: Request, response: Response) {
 
-    const bbox: number[] = Array.from(Object.values(request.body.bbox));
-    const resultFloodSimulation = await simulateFloodExtent(bbox); 
+    const requestBody = (request.body);
+    const resultFloodSimulation = await simulateFloodExtent(requestBody); 
     
     return response.status(resultFloodSimulation.status_code).json(resultFloodSimulation);
 }

@@ -2,26 +2,17 @@ import fs from 'fs';
 import path from 'node:path';
 import { Readable } from 'node:stream';
 import { pipeline } from 'node:stream/promises';
+import type { ReadableStream as NodeReadableStream } from 'node:stream/web';
 import { loadEnvFile } from 'node:process';
 import { fileURLToPath } from 'node:url';
 
 const envFilePath = fileURLToPath(new URL('../../.env', import.meta.url));
 loadEnvFile(envFilePath);
 
-export async function simulateFloodExtent(bbox: number[]) {
+export async function simulateFloodExtent(requestBody: any) {
 
     const fastFloodApiUrl = String(process.env.FASTFLOOD_API_URL);
     const fastFloodApiKey = process.env.FASTFLOOD_API_KEY;
-
-    // Set the request body to be sent to the FastFlood API
-    const requestBody = { 
-        "autohazard": { 
-            "bbox": bbox, 
-            "resolution": "medium",
-            "return_period": "50",
-            "scenario": "flashfloodfluvialflood"
-        }
-    };
 
     // simulate the flood extent using the FastFlood API
     const response = await fetch(fastFloodApiUrl, {
@@ -79,7 +70,7 @@ export async function retrieveGeotiffFile(geotiffUrl: string, floodLayer: string
             'api-key': `${fastFloodApiKey}`,
         }
     });
-    console.log('Retrieve GeoTIFF file response:', response.json());
+    console.log('Retrieve GeoTIFF file response status:', response.status);
 
     if (response.status !== 200 || !response.body) { 
         return {
@@ -92,7 +83,7 @@ export async function retrieveGeotiffFile(geotiffUrl: string, floodLayer: string
     }
 
     await pipeline(
-        Readable.fromWeb(response.body),
+        Readable.fromWeb(response.body as NodeReadableStream),
         fs.createWriteStream(outputPath)
     );
 
