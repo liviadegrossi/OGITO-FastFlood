@@ -1286,23 +1286,19 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
     */
 
     let geotiffUrl = '';
-    console.log('Simulating flood extent for layers:', layers);
 
     // Notify the user that the simulation is running in the background
     this.snackBarRef = this.snackBar.open('Please wait until the simulation completes', '', {
       horizontalPosition: 'center',
       verticalPosition: 'top',
-      duration: 50000
     });
 
     // Create the request body (JSON)
     const requestBody = this.formatRequestBodyFastFloodAPI(layers);
-    console.log('Request body for FastFlood API:', requestBody);
 
     // Request the FastFlood service to simulate the flood extent
     this.fastFloodService.simulateFloodExtent(requestBody).subscribe({
       next: (response) => {
-        console.log('Flood simulation response:', response);
         geotiffUrl = response.data?.floodExtentUrl;
       },
       error: (err) => {
