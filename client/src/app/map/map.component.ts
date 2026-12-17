@@ -1285,8 +1285,6 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
      * @param layers is an array of strings with the layers to be included in the simulation
     */
 
-    let geotiffUrl = '';
-
     // Notify the user that the simulation is running in the background
     this.snackBarRef = this.snackBar.open('Please wait until the simulation completes', '', {
       horizontalPosition: 'center',
@@ -1299,7 +1297,9 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
     // Request the FastFlood service to simulate the flood extent
     this.fastFloodService.simulateFloodExtent(requestBody).subscribe({
       next: (response) => {
-        geotiffUrl = response.data?.floodExtentUrl;
+        const geotiffUrl = response.data?.floodExtentUrl;
+        console.log('GeoTIFF URL:', geotiffUrl);
+        this.retrieveFloodExtent(geotiffUrl);
       },
       error: (err) => {
         console.error('Error while simulating the flood extent.', err); 
@@ -1495,9 +1495,6 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
     */
 
     let layer: string = '';
-    const uniqueSuffix = Date.now().toString();
-  
-    //const floodExtentUrl = this.appSettings.getAppConfig().floodExtentService;
 
     // Determine which flood extent layer to update based on the active scenario and available layers
     if(this.activeScenario === Scenarios.BASE_SCENARIO) {
@@ -1512,7 +1509,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
     }
 
     // Retrieve the GeoTIFF file for the determined layer 
-    this.fastFloodService.retrieveGeotiffFile(geotiffUrl, layer + '_' + uniqueSuffix).subscribe({
+    this.fastFloodService.retrieveGeotiffFile(geotiffUrl, `${layer}_${Date.now().toString()}`).subscribe({
       next: (response) => {
         console.log('Retrieve GeoTIFF response:', response);
         
@@ -1524,7 +1521,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
                 url: response.data.url
               }],
             }));
-            this.floodExtentFirst.setProperties({'file': 'whout' + layer + '_' + uniqueSuffix + '.tif'}); 
+            this.floodExtentFirst.setProperties({'file': `whout${layer}_${Date.now().toString()}.tif`}); 
             this.floodExtentFirst.setVisible(true);
 
             this.showLegend = true;
@@ -1545,7 +1542,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
                 url: response.data.url
               }],
             }));
-            this.floodExtentSecond.setProperties({'file': 'whout' + layer + '_' + uniqueSuffix + '.tif'});
+            this.floodExtentSecond.setProperties({'file': `whout${layer}_${Date.now().toString()}.tif`});
             this.floodExtentSecond.setVisible(true);
 
             this.showLegend = true;
@@ -1566,7 +1563,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
                 url: response.data.url
               }],
             }));
-            this.floodExtentThird.setProperties({'file': 'whout' + layer + '_' + uniqueSuffix + '.tif'});
+            this.floodExtentThird.setProperties({'file': `whout${layer}_${Date.now().toString()}.tif`});
             this.floodExtentThird.setVisible(true);
 
             this.showLegend = true;
@@ -1586,7 +1583,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
                 url: response.data.url
               }],
             }));
-            this.floodExtentFirstSecond.setProperties({'file': 'whout' + layer + '_' + uniqueSuffix + '.tif'});
+            this.floodExtentFirstSecond.setProperties({'file': `whout${layer}_${Date.now().toString()}.tif`});
             this.floodExtentFirstSecond.setVisible(true);
 
             // Set the flood extent metadata for the first-second flood extent layer
@@ -1604,7 +1601,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
                 url: response.data.url
               }],
             }));
-            this.floodExtentSecondSecond.setProperties({'file': 'whout' + layer + '_' + uniqueSuffix + '.tif'});
+            this.floodExtentSecondSecond.setProperties({'file': `whout${layer}_${Date.now().toString()}.tif`});
             this.floodExtentSecondSecond.setVisible(true);
 
             // Set the flood extent metadata for the second flood extent layer
@@ -1622,7 +1619,7 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
                 url: response.data.url
               }],
             }));
-            this.floodExtentThirdSecond.setProperties({'file': 'whout' + layer + '_' + uniqueSuffix + '.tif'});
+            this.floodExtentThirdSecond.setProperties({'file': `whout${layer}_${Date.now().toString()}.tif`});
             this.floodExtentThirdSecond.setVisible(true);
 
             // Set the flood extent metadata for the third flood extent layer

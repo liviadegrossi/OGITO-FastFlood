@@ -29,8 +29,8 @@ export class FastFloodService {
     */
 
     const requestBody = {
-      geotiffUrl: geotiffUrl,
-      layer: layer
+      "geotiffURL": geotiffUrl,
+      "layerName": layer
     }
 
     return this.http.post(
