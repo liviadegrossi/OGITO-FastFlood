@@ -208,7 +208,7 @@ export function validateGeoTIFFUrl(request: Request, _response: Response, next: 
 // Validate the flood layer name provided in the request body
 export function validateFloodLayer(request: Request, _response: Response, next: NextFunction){
 
-    const floodLayer = request.body.layer;
+    const floodLayer = request.body.layerName;
 
     // Check if the provided layer is not undefined or empty
     if(floodLayer === undefined || floodLayer === '' || typeof floodLayer !== 'string') {
