@@ -1298,7 +1298,6 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
     this.fastFloodService.simulateFloodExtent(requestBody).subscribe({
       next: (response) => {
         const geotiffUrl = response.data?.floodExtentUrl;
-        console.log('GeoTIFF URL:', geotiffUrl);
         this.retrieveFloodExtent(geotiffUrl);
       },
       error: (err) => {
@@ -1507,11 +1506,10 @@ export class MapComponent implements OnInit, OnDestroy, AfterViewInit, AfterView
       else if(this.floodExtentSecondSecond.getSource() === null) { layer = 'floodExtentSecondSecond'; }
       else { layer = 'floodExtentThirdSecond'; }
     }
-
+    
     // Retrieve the GeoTIFF file for the determined layer 
     this.fastFloodService.retrieveGeotiffFile(geotiffUrl, `${layer}_${Date.now().toString()}`).subscribe({
       next: (response) => {
-        console.log('Retrieve GeoTIFF response:', response);
         
         switch(layer) {
           case 'floodExtentFirst': {

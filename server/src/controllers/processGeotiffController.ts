@@ -45,7 +45,7 @@ export async function convertFloodCategoriesHandler(request: Request, response: 
 }
 
 // Controller function to handle the retrieval and conversion of a GeoTIFF file from a provided URL
-export async function retrieveAndConvertGeotiffHandler(request: Request, _response: Response) {
+export async function retrieveAndConvertGeotiffHandler(request: Request, response: Response) {
 
     const serviceDirectory = path.dirname(fileURLToPath(import.meta.url));
     const serverDirectory = path.resolve(serviceDirectory, '../..');
@@ -56,21 +56,19 @@ export async function retrieveAndConvertGeotiffHandler(request: Request, _respon
 
     // Retrieve the GeoTIFF file from the provided URL 
     const retrieveFile = await retrieveGeotiffFile(geotiffUrl, floodLayer, geotiffDirectory);
-    console.log(retrieveFile);
 
     if(retrieveFile.status_code !== 200) {
-        return {
+        return response.status(retrieveFile.status_code).json({
             status_code: retrieveFile.status_code,
             message: 'Error while retrieving the geoTIFF file',
             error: {
                 details: retrieveFile.error?.details
             }
-        }
+        });
     }
 
     // Convert the water depth of the retrieved GeoTIFF file to RGB values based on the provided flood categories
     const convertFile = await convertFloodCategories(floodLayer, floodCategories, geotiffDirectory);
-    console.log(convertFile);
 
     if(convertFile.stdout !== '') {
         const startIndex = convertFile.stdout.indexOf('flood');
@@ -81,22 +79,22 @@ export async function retrieveAndConvertGeotiffHandler(request: Request, _respon
             baseUrl
         ).toString();
 
-        return {
+        return response.status(200).json({
             status_code: 200,
             message: 'GeoTIFF file converted successfully',
             data: {
                 url: fileUrl
             }
-        }
+        });
 
     } else {
-        return {
+        return response.status(500).json({
             status_code: 500,
             message: 'There was an internal error when converting the water depth',
             error: {
                 details: convertFile.stderr
             }
-        }
+        });
     }
 
 }

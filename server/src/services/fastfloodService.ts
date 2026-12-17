@@ -59,8 +59,6 @@ export async function retrieveGeotiffFile(geotiffUrl: string, floodLayer: string
 
     const fastFloodApiKey = process.env.FASTFLOOD_API_KEY;
     const fileName= 'whout' + floodLayer + '.tif';
-    console.log(`Retrieving GeoTIFF file: ${fileName}`);
-
     const outputPath = path.join(geotiffDirectory, fileName);
 
     const response = await fetch(geotiffUrl, {
@@ -70,7 +68,6 @@ export async function retrieveGeotiffFile(geotiffUrl: string, floodLayer: string
             'api-key': `${fastFloodApiKey}`,
         }
     });
-    console.log('Retrieve GeoTIFF file response status:', response.status);
 
     if (response.status !== 200 || !response.body) { 
         return {

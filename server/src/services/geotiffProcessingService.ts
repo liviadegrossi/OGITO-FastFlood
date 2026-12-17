@@ -12,9 +12,7 @@ export async function convertFloodCategories(fileName: string, categories: numbe
     const scriptPath = path.resolve(serviceDirectory, '../utils/convert-geotiff.py');
     const pythonPath = path.join(serverDirectory, '.venv', 'bin', 'python');
     const file = `whout${fileName}.tif`;
-    console.log(`Converting flood categories for file: ${file}`);
-    console.log(`GEOTIFF Directory: ${geotiffDirectory}`);
-
+    
     const execFileAsync = promisify(execFile);
     const result = await execFileAsync(
         pythonPath, 

@@ -31,7 +31,7 @@ export class FastFloodService {
     const requestBody = {
       "geotiffURL": geotiffUrl,
       "layerName": layer
-    }
+    };
 
     return this.http.post(
       `${this.apiBaseUrl}${OGITO_FASTFLOOD_ENDPOINTS.retrieveGeotiffFile}`, 

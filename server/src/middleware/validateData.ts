@@ -67,7 +67,6 @@ export function validateGeotiffUrl(request: Request, _response: Response, next: 
     next();
 }
 
-// CHECK FOR CORRECTNESS 
 export function validateLayer(request: Request, _response: Response, next: NextFunction) {
 
     const layerUniqueSuffix = request.body.layer;
@@ -162,18 +161,13 @@ export async function validateGeoTIFFFileExistsAndIsReadable(request: Request, _
     const file = fileURLToPath(import.meta.url);
     const directoryName = path.dirname(file);
     const directoryPath = path.join(directoryName, 'geotiff');
-
     const fileName = request.body.file;
     const filePath = `${directoryPath}/${fileName}`;
-
-    console.log(`Checking if the GeoTIFF file exists in the directory: ${directoryPath}`);
-    console.log(`Checking if the GeoTIFF file exists: ${filePath}`);
 
     try {
         await fs.promises.access(filePath, fs.constants.F_OK | fs.constants.R_OK);
 
     } catch (err) {
-        console.error(`GeoTIFF file not found or not readable: ${filePath}`);
         return _response.status(400).json({
             status_code: 400,
             message: "GeoTIFF file not found or not readable.",
