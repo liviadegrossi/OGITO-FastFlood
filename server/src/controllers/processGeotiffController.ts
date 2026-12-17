@@ -1,14 +1,19 @@
 import {type Request, type Response} from 'express';
 import { convertFloodCategories } from '../services/geotiffProcessingService.ts';
 import { retrieveGeotiffFile } from '../services/fastfloodService.ts';
+import { fileURLToPath } from 'node:url';
+import path from 'node:path';
 
 // Controller function to handle the conversion of flood categories for an existing GeoTIFF file
 export async function convertFloodCategoriesHandler(request: Request, response: Response) {
 
+    const serviceDirectory = path.dirname(fileURLToPath(import.meta.url));
+    const serverDirectory = path.resolve(serviceDirectory, '../..');
+    const geotiffDirectory = path.join(serverDirectory, 'geotiff');
     const floodCategories = Object.values(request.body.categories);
     const fileName = request.body.fileName;
 
-    const convertFile = await convertFloodCategories(fileName, floodCategories as number[]);
+    const convertFile = await convertFloodCategories(fileName, floodCategories as number[], geotiffDirectory);
 
     if(convertFile.stdout !== '') {
 
@@ -42,12 +47,15 @@ export async function convertFloodCategoriesHandler(request: Request, response: 
 // Controller function to handle the retrieval and conversion of a GeoTIFF file from a provided URL
 export async function retrieveAndConvertGeotiffHandler(request: Request, _response: Response) {
 
+    const serviceDirectory = path.dirname(fileURLToPath(import.meta.url));
+    const serverDirectory = path.resolve(serviceDirectory, '../..');
+    const geotiffDirectory = path.join(serverDirectory, 'geotiff');
     const floodCategories = [0.0, 0.05, 0.5, 1.0, 10.0];
     const geotiffUrl = request.body.geotiffURL;
-    const floodLayer = request.body.layer;
+    const floodLayer = request.body.layerName;
 
     // Retrieve the GeoTIFF file from the provided URL 
-    const retrieveFile = await retrieveGeotiffFile(geotiffUrl, floodLayer);
+    const retrieveFile = await retrieveGeotiffFile(geotiffUrl, floodLayer, geotiffDirectory);
     console.log(retrieveFile);
 
     if(retrieveFile.status_code !== 200) {
@@ -61,7 +69,7 @@ export async function retrieveAndConvertGeotiffHandler(request: Request, _respon
     }
 
     // Convert the water depth of the retrieved GeoTIFF file to RGB values based on the provided flood categories
-    const convertFile = await convertFloodCategories(floodLayer, floodCategories);
+    const convertFile = await convertFloodCategories(floodLayer, floodCategories, geotiffDirectory);
     console.log(convertFile);
 
     if(convertFile.stdout !== '') {
@@ -75,7 +83,7 @@ export async function retrieveAndConvertGeotiffHandler(request: Request, _respon
 
         return {
             status_code: 200,
-            message: '',
+            message: 'GeoTIFF file converted successfully',
             data: {
                 url: fileUrl
             }

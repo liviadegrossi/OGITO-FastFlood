@@ -55,13 +55,13 @@ export async function simulateFloodExtent(requestBody: any) {
 }
 
 // Retrieve the GeoTIFF file from a provided URL and save it to the geotiff directory
-export async function retrieveGeotiffFile(geotiffUrl: string, floodLayer: string){
+export async function retrieveGeotiffFile(geotiffUrl: string, floodLayer: string, geotiffDirectory: string){
 
     const fastFloodApiKey = process.env.FASTFLOOD_API_KEY;
     const fileName= 'whout' + floodLayer + '.tif';
+    console.log(`Retrieving GeoTIFF file: ${fileName}`);
 
-    const directoryPath = path.join(path.dirname(fileURLToPath(import.meta.url)), 'geotiff');
-    const outputPath = path.join(directoryPath, fileName);
+    const outputPath = path.join(geotiffDirectory, fileName);
 
     const response = await fetch(geotiffUrl, {
         headers: {

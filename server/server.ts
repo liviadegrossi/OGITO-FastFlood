@@ -23,10 +23,9 @@ app.use(cors());
 const envFilePath = fileURLToPath(new URL('.env', import.meta.url));
 loadEnvFile(envFilePath);
 
-const __filename = fileURLToPath(import.meta.url); // get the resolved path to the file
-const __dirname = path.dirname(__filename); //get the name of the directory
-const directoryPath = path.join(__dirname, 'geotiff');
-
+const filePath = fileURLToPath(import.meta.url); // get the resolved path to the file
+const directoryPath = path.dirname(filePath); //get the name of the directory
+const geotiffDirectoryPath = path.join(directoryPath, 'geotiff');
 
 app.get('/healthycheck', async (request: Request, response: Response) => {
     response.status(200).json({ "message": 'Server is healthy' });
@@ -54,7 +53,7 @@ app.post('/retrieveGeotiffFile',
 );
 
 // Serve the flood extent file 
-app.use('/floodExtent', express.static(directoryPath));
+app.use('/floodExtent', express.static(geotiffDirectoryPath));
 
 //Listen for connections on the specified port
 app.listen(PORT, () => {

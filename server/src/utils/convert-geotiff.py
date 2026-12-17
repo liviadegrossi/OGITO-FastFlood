@@ -62,7 +62,7 @@ if __name__ == "__main__":
     file_name = sys.argv[1]
     categories = [float(value) for value in sys.argv[2].split(",")]
 
-    geotiff_directory = Path.cwd() / "geotiff"
+    geotiff_directory = Path.cwd()
     input_path = geotiff_directory / file_name
     output_path = geotiff_directory / file_name.removeprefix("whout")
 
